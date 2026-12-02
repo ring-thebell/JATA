@@ -6,21 +6,23 @@
   <title>자타 (JATA) — 자격루 모티브 몰입 타이머</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+KR:wght@500;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+KR:wght@500;700;900&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-obsidian: #06080c;
-      --bg-surface: rgba(14, 19, 27, 0.8);
-      --bg-surface-hover: rgba(23, 31, 43, 0.92);
-      --bronze-primary: #c9a25d;
-      --bronze-light: #edd39e;
-      --bronze-dark: #7d5f2b;
-      --celadon-water: #48b8a0;
-      --celadon-glow: rgba(72, 184, 160, 0.32);
-      --text-main: #f4f3ef;
-      --text-muted: #8c96a8;
-      --border-subtle: rgba(201, 162, 93, 0.22);
-      --radius-lg: 22px;
+      --bg-hanji: #faf8f3;
+      --bg-hanji-deep: #f1ede3;
+      --bg-card: rgba(255, 253, 249, 0.86);
+      --bg-card-hover: #ffffff;
+      --ink-black: #1c1b18;
+      --ink-sub: #646159;
+      --ink-faint: rgba(28, 27, 24, 0.1);
+      --seal-red: #c83e37;
+      --seal-red-dark: #a32c26;
+      --seal-red-soft: rgba(200, 62, 55, 0.1);
+      --celadon-water: #2d8a7b;
+      --celadon-light: #7cc9bc;
+      --bronze-line: #8c6d46;
+      --radius-lg: 20px;
       --radius-md: 12px;
     }
 
@@ -32,13 +34,30 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #111c2b 0%, var(--bg-obsidian) 68%);
-      color: var(--text-main);
+      background-color: var(--bg-hanji);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(200, 62, 55, 0.035) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(45, 138, 123, 0.045) 0%, transparent 50%),
+        linear-gradient(180deg, #fcfbf7 0%, var(--bg-hanji-deep) 100%);
+      color: var(--ink-black);
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Sumi-e Mountain Silhouette at Bottom */
+    .sumie-landscape {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 220px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.38;
     }
 
     #ambientCanvas {
@@ -48,7 +67,6 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.48;
     }
 
     .container {
@@ -57,7 +75,7 @@
       max-width: 1120px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px 20px 38px;
+      padding: 24px 20px 40px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -70,47 +88,52 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ink-faint);
     }
 
     .logo-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
+    /* Traditional Red Seal Stamp (낙관) */
     .logo-mark {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(201, 162, 93, 0.22), rgba(72, 184, 160, 0.14));
-      border: 1px solid var(--bronze-primary);
+      border-radius: 9px;
+      background: var(--seal-red);
+      border: 1.5px solid var(--seal-red-dark);
       display: grid;
       place-items: center;
       font-family: 'Noto Serif KR', serif;
-      font-weight: 700;
-      color: var(--bronze-light);
-      font-size: 1.15rem;
-      box-shadow: 0 0 22px rgba(201, 162, 93, 0.16);
+      font-weight: 900;
+      color: #fffdf9;
+      font-size: 1.18rem;
+      box-shadow: 0 4px 14px rgba(200, 62, 55, 0.25);
     }
 
     .logo-title {
       font-family: 'Noto Serif KR', serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: 0.03em;
+      color: var(--ink-black);
     }
 
     .logo-title span {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: var(--bronze-primary);
+      color: var(--seal-red);
+      font-weight: 700;
       letter-spacing: 0.16em;
       margin-left: 6px;
     }
 
     .logo-desc {
-      font-size: 0.76rem;
-      color: var(--text-muted);
+      font-size: 0.77rem;
+      color: var(--ink-sub);
       margin-top: 2px;
     }
 
@@ -122,24 +145,25 @@
     }
 
     .pill-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 8px 14px;
+      background: var(--bg-card);
+      border: 1px solid rgba(28, 27, 24, 0.15);
+      color: var(--ink-black);
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 8px rgba(28, 27, 24, 0.04);
       transition: all 0.2s ease;
     }
 
     .pill-btn:hover {
-      border-color: var(--bronze-primary);
-      background: var(--bg-surface-hover);
+      border-color: var(--seal-red);
+      color: var(--seal-red);
+      background: var(--bg-card-hover);
     }
 
     .workspace {
@@ -150,42 +174,41 @@
     }
 
     .clock-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border: 1px solid rgba(28, 27, 24, 0.12);
       border-radius: var(--radius-lg);
       padding: 26px 24px;
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 38px rgba(28, 27, 24, 0.06);
     }
 
     .mode-tabs {
       display: inline-flex;
-      background: rgba(5, 8, 12, 0.72);
+      background: rgba(28, 27, 24, 0.05);
       padding: 4px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(28, 27, 24, 0.08);
       margin-bottom: 12px;
     }
 
     .mode-tab {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      padding: 7px 15px;
+      color: var(--ink-sub);
+      padding: 7px 16px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .mode-tab.active {
-      background: linear-gradient(135deg, #d4b068, #9c7735);
-      color: #080a0e;
-      font-weight: 700;
+      background: var(--ink-black);
+      color: #fffdf9;
     }
 
     .preset-row {
@@ -199,22 +222,23 @@
     }
 
     .preset-chip {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.12);
+      color: var(--ink-sub);
       padding: 5px 10px;
       border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
     }
 
     .preset-chip:hover,
     .preset-chip.active {
-      border-color: var(--bronze-primary);
-      color: var(--bronze-light);
-      background: rgba(201, 162, 93, 0.14);
+      border-color: var(--seal-red);
+      color: var(--seal-red);
+      background: var(--seal-red-soft);
     }
 
     .custom-min-group {
@@ -224,26 +248,30 @@
     }
 
     .custom-min-input {
-      width: 60px;
-      background: rgba(5, 8, 12, 0.85);
-      border: 1px solid rgba(201, 162, 93, 0.35);
+      width: 58px;
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.18);
       border-radius: 8px;
       padding: 4px 6px;
-      color: var(--text-main);
+      color: var(--ink-black);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       text-align: center;
       outline: none;
     }
 
+    .custom-min-input:focus {
+      border-color: var(--seal-red);
+    }
+
     .custom-min-btn {
-      background: rgba(201, 162, 93, 0.16);
-      border: 1px solid rgba(201, 162, 93, 0.4);
-      color: var(--bronze-light);
+      background: var(--seal-red-soft);
+      border: 1px solid rgba(200, 62, 55, 0.35);
+      color: var(--seal-red);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -281,10 +309,10 @@
     }
 
     .time-status-tag {
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
-      color: var(--celadon-water);
-      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--seal-red);
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
@@ -294,14 +322,16 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
+      color: var(--ink-black);
       line-height: 1.05;
     }
 
     .sub-sichen-label {
-      font-size: 0.78rem;
-      color: var(--bronze-light);
+      font-size: 0.8rem;
+      color: var(--ink-sub);
       margin-top: 6px;
       font-family: 'Noto Serif KR', serif;
+      font-weight: 500;
     }
 
     .timer-controls {
@@ -316,31 +346,32 @@
       padding: 13px 18px;
       border-radius: var(--radius-md);
       border: none;
-      background: linear-gradient(135deg, #d8b46c 0%, #a57f39 100%);
-      color: #07090d;
+      background: var(--seal-red);
+      color: #fffdf9;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 8px 24px rgba(201, 162, 93, 0.24);
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(200, 62, 55, 0.24);
     }
 
     .btn-primary:hover {
+      background: var(--seal-red-dark);
       transform: translateY(-1px);
     }
 
     .btn-primary.running {
-      background: linear-gradient(135deg, #48b8a0 0%, #28826f 100%);
-      color: #04120f;
-      box-shadow: 0 8px 24px rgba(72, 184, 160, 0.28);
+      background: var(--ink-black);
+      color: #fffdf9;
+      box-shadow: 0 8px 20px rgba(28, 27, 24, 0.2);
     }
 
     .btn-secondary {
       padding: 13px 16px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: rgba(10, 14, 20, 0.75);
-      color: var(--text-muted);
+      border: 1px solid rgba(28, 27, 24, 0.16);
+      background: #ffffff;
+      color: var(--ink-sub);
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
@@ -348,8 +379,8 @@
     }
 
     .btn-secondary:hover {
-      color: var(--text-main);
-      border-color: var(--bronze-primary);
+      color: var(--ink-black);
+      border-color: var(--ink-black);
     }
 
     .side-panel {
@@ -359,11 +390,12 @@
     }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border: 1px solid rgba(28, 27, 24, 0.12);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(28, 27, 24, 0.04);
     }
 
     .card-header {
@@ -375,22 +407,35 @@
     }
 
     .card-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--bronze-light);
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--seal-red);
     }
 
     .mini-action-link {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--ink-sub);
       font-size: 0.72rem;
       cursor: pointer;
       text-decoration: underline;
     }
 
     .mini-action-link:hover {
-      color: var(--text-main);
+      color: var(--seal-red);
     }
 
     .stats-row {
@@ -401,26 +446,28 @@
     }
 
     .stat-box {
-      background: rgba(6, 9, 14, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(241, 237, 227, 0.65);
+      border: 1px solid rgba(28, 27, 24, 0.08);
       border-radius: var(--radius-md);
       padding: 12px 14px;
     }
 
     .stat-label {
       font-size: 0.72rem;
-      color: var(--text-muted);
+      color: var(--ink-sub);
       margin-bottom: 4px;
+      font-weight: 500;
     }
 
     .stat-val {
       font-family: 'JetBrains Mono', monospace;
       font-size: 1.22rem;
       font-weight: 700;
+      color: var(--ink-black);
     }
 
     .stat-val.accent {
-      color: var(--celadon-water);
+      color: var(--seal-red);
     }
 
     .goal-wrap {
@@ -432,25 +479,26 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.74rem;
-      color: var(--text-muted);
+      color: var(--ink-sub);
       margin-bottom: 6px;
     }
 
     .goal-hours-select {
-      background: rgba(6, 9, 14, 0.85);
-      border: 1px solid rgba(201, 162, 93, 0.3);
-      color: var(--bronze-light);
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.18);
+      color: var(--ink-black);
       border-radius: 6px;
       padding: 2px 6px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
+      font-weight: 600;
       outline: none;
     }
 
     .goal-bar-track {
       width: 100%;
       height: 7px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(28, 27, 24, 0.08);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -458,7 +506,7 @@
     .goal-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--bronze-primary), var(--celadon-water));
+      background: linear-gradient(90deg, var(--celadon-water), var(--seal-red));
       border-radius: 999px;
       transition: width 0.35s ease;
     }
@@ -477,19 +525,19 @@
       justify-content: space-between;
       padding: 10px 12px;
       border-radius: var(--radius-md);
-      background: rgba(7, 10, 16, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.09);
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .subject-item:hover {
-      border-color: rgba(201, 162, 93, 0.4);
+      border-color: rgba(200, 62, 55, 0.45);
     }
 
     .subject-item.selected {
-      border-color: var(--celadon-water);
-      background: rgba(72, 184, 160, 0.1);
+      border-color: var(--seal-red);
+      background: var(--seal-red-soft);
     }
 
     .subject-left {
@@ -506,7 +554,8 @@
 
     .subject-name {
       font-size: 0.88rem;
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--ink-black);
     }
 
     .subject-right {
@@ -518,20 +567,21 @@
     .subject-time {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
-      color: var(--text-muted);
+      color: var(--ink-sub);
+      font-weight: 600;
     }
 
     .del-sub-btn {
       background: none;
       border: none;
-      color: rgba(140, 150, 168, 0.55);
+      color: rgba(100, 97, 89, 0.5);
       font-size: 0.78rem;
       cursor: pointer;
       padding: 2px 4px;
     }
 
     .del-sub-btn:hover {
-      color: #f87171;
+      color: var(--seal-red);
     }
 
     .add-subject-form {
@@ -542,25 +592,25 @@
 
     .add-subject-input {
       flex: 1;
-      background: rgba(6, 9, 14, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.16);
       border-radius: 10px;
       padding: 8px 12px;
-      color: var(--text-main);
+      color: var(--ink-black);
       font-size: 0.82rem;
       outline: none;
     }
 
     .add-subject-input:focus {
-      border-color: var(--bronze-primary);
+      border-color: var(--seal-red);
     }
 
     .add-subject-btn {
-      background: rgba(201, 162, 93, 0.18);
-      border: 1px solid var(--bronze-primary);
-      color: var(--bronze-light);
+      background: var(--ink-black);
+      border: none;
+      color: #fffdf9;
       border-radius: 10px;
-      padding: 0 13px;
+      padding: 0 14px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -573,8 +623,8 @@
     }
 
     .sound-chip {
-      background: rgba(6, 9, 14, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.1);
       border-radius: 10px;
       padding: 9px 6px;
       text-align: center;
@@ -583,8 +633,8 @@
     }
 
     .sound-chip.active {
-      border-color: var(--bronze-primary);
-      background: rgba(201, 162, 93, 0.15);
+      border-color: var(--seal-red);
+      background: var(--seal-red-soft);
     }
 
     .sound-chip-icon {
@@ -594,12 +644,13 @@
 
     .sound-chip-title {
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--ink-black);
     }
 
     .sound-chip-sub {
       font-size: 0.64rem;
-      color: var(--text-muted);
+      color: var(--ink-sub);
       margin-top: 2px;
     }
 
@@ -608,14 +659,14 @@
       top: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(-130%);
-      background: rgba(12, 18, 26, 0.96);
-      border: 1px solid var(--bronze-primary);
-      color: var(--bronze-light);
+      background: #fffdf9;
+      border: 1.5px solid var(--seal-red);
+      color: var(--ink-black);
       padding: 12px 22px;
       border-radius: 999px;
       font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+      font-weight: 700;
+      box-shadow: 0 14px 35px rgba(28, 27, 24, 0.16);
       z-index: 50;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
@@ -635,10 +686,26 @@
   </style>
 </head>
 <body>
+  <!-- Sumi-e Ink Wash Distant Mountains Background -->
+  <svg class="sumie-landscape" viewBox="0 0 1440 220" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="inkMountain1" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1c1b18" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="#1c1b18" stop-opacity="0.02" />
+      </linearGradient>
+      <linearGradient id="inkMountain2" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2d8a7b" stop-opacity="0.11" />
+        <stop offset="100%" stop-color="#1c1b18" stop-opacity="0.01" />
+      </linearGradient>
+    </defs>
+    <path d="M0,165 Q240,85 520,145 T1040,120 T1440,155 L1440,220 L0,220 Z" fill="url(#inkMountain2)" />
+    <path d="M0,190 Q360,115 740,175 T1440,135 L1440,220 L0,220 Z" fill="url(#inkMountain1)" />
+  </svg>
+
   <canvas id="ambientCanvas"></canvas>
 
   <div class="chime-banner" id="chimeBanner">
-    <span>🔔</span>
+    <span style="color: var(--seal-red);">●</span>
     <span id="chimeText">살대가 기준점에 닿아 격구가 굴러 청동 종을 울렸습니다</span>
   </div>
 
@@ -680,54 +747,63 @@
         <div class="vessel-stage">
           <svg class="vessel-svg" viewBox="0 0 320 265" id="jagyeongnuSvg">
             <defs>
-              <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#7d5f2b" />
-                <stop offset="50%" stop-color="#edd39e" />
-                <stop offset="100%" stop-color="#8c6a30" />
+              <linearGradient id="inkBronzeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b332b" />
+                <stop offset="50%" stop-color="#7c6344" />
+                <stop offset="100%" stop-color="#2e2822" />
               </linearGradient>
-              <linearGradient id="waterFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#5ce1c6" stop-opacity="0.72" />
-                <stop offset="100%" stop-color="#13453d" stop-opacity="0.92" />
+              <linearGradient id="celadonFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#48b8a0" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#247366" stop-opacity="0.82" />
               </linearGradient>
               <clipPath id="susuhoClip">
                 <rect x="95" y="92" width="130" height="142" rx="14" />
               </clipPath>
             </defs>
 
-            <path d="M122 18 H198 L190 48 H130 Z" fill="rgba(201,162,93,0.14)" stroke="url(#bronzeGrad)" stroke-width="1.8" />
-            <line x1="160" y1="48" x2="160" y2="92" stroke="rgba(92,225,198,0.22)" stroke-width="1.5" stroke-dasharray="3 4" />
+            <!-- Top Pasuho -->
+            <path d="M122 18 H198 L190 48 H130 Z" fill="rgba(140, 109, 70, 0.08)" stroke="url(#inkBronzeGrad)" stroke-width="1.8" />
+            <line x1="160" y1="48" x2="160" y2="92" stroke="rgba(45, 138, 123, 0.25)" stroke-width="1.5" stroke-dasharray="3 4" />
 
-            <circle id="waterDrop" cx="160" cy="54" r="3.2" fill="#6ef3d0" opacity="0" />
+            <!-- Falling Water Droplet -->
+            <circle id="waterDrop" cx="160" cy="54" r="3.2" fill="#2d8a7b" opacity="0" />
 
-            <path d="M55 78 Q160 66 265 78" fill="none" stroke="rgba(201,162,93,0.45)" stroke-width="2" />
-            <circle id="strikingBead" cx="95" cy="74" r="5.5" fill="#edd39e" opacity="0.88" />
-            <path id="bronzeBell" d="M262 68 C262 60, 278 60, 278 68 L282 86 H258 Z" fill="url(#bronzeGrad)" />
+            <!-- Striking Mechanism Track & Bronze Bell -->
+            <path d="M55 78 Q160 66 265 78" fill="none" stroke="rgba(28, 27, 24, 0.28)" stroke-width="1.8" />
+            <!-- Red Lacquer Striking Bead (격구) -->
+            <circle id="strikingBead" cx="95" cy="74" r="5.5" fill="#c83e37" />
+            <!-- Bronze Chime Bell -->
+            <path id="bronzeBell" d="M262 68 C262 60, 278 60, 278 68 L282 86 H258 Z" fill="url(#inkBronzeGrad)" />
 
-            <rect x="95" y="92" width="130" height="142" rx="14" fill="rgba(8, 13, 20, 0.85)" stroke="url(#bronzeGrad)" stroke-width="2" />
+            <!-- Main Susuho Cylinder (Hanji Translucent Vessel) -->
+            <rect x="95" y="92" width="130" height="142" rx="14" fill="rgba(255, 253, 249, 0.92)" stroke="url(#inkBronzeGrad)" stroke-width="2" />
 
+            <!-- Rising Celadon Water -->
             <g clip-path="url(#susuhoClip)">
-              <rect id="waterRect" x="95" y="234" width="130" height="0" fill="url(#waterFillGrad)" />
-              <line id="waterSurface" x1="95" y1="234" x2="225" y2="234" stroke="#9bf2df" stroke-width="2" />
+              <rect id="waterRect" x="95" y="234" width="130" height="0" fill="url(#celadonFillGrad)" />
+              <line id="waterSurface" x1="95" y1="234" x2="225" y2="234" stroke="#247366" stroke-width="2" />
             </g>
 
+            <!-- Saldae Float & Rod -->
             <g id="saldaeGroup" transform="translate(0, 0)">
-              <rect x="142" y="222" width="36" height="8" rx="4" fill="url(#bronzeGrad)" />
-              <rect x="157" y="100" width="6" height="122" rx="2" fill="url(#bronzeGrad)" />
-              <line x1="152" y1="122" x2="168" y2="122" stroke="#07090d" stroke-width="1.3" />
-              <line x1="152" y1="147" x2="168" y2="147" stroke="#07090d" stroke-width="1.3" />
-              <line x1="152" y1="172" x2="168" y2="172" stroke="#07090d" stroke-width="1.3" />
-              <line x1="152" y1="197" x2="168" y2="197" stroke="#07090d" stroke-width="1.3" />
+              <rect x="142" y="222" width="36" height="8" rx="4" fill="url(#inkBronzeGrad)" />
+              <rect x="157" y="100" width="6" height="122" rx="2" fill="url(#inkBronzeGrad)" />
+              <line x1="152" y1="122" x2="168" y2="122" stroke="#c83e37" stroke-width="1.5" />
+              <line x1="152" y1="147" x2="168" y2="147" stroke="#faf8f3" stroke-width="1.3" />
+              <line x1="152" y1="172" x2="168" y2="172" stroke="#faf8f3" stroke-width="1.3" />
+              <line x1="152" y1="197" x2="168" y2="197" stroke="#faf8f3" stroke-width="1.3" />
             </g>
 
-            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#8a94a6">
-              <text x="234" y="103">100% 시보</text>
+            <!-- Scale Marks -->
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#646159" font-weight="600">
+              <text x="234" y="103" fill="#c83e37">100% 시보</text>
               <text x="234" y="136">75%</text>
               <text x="234" y="169">50%</text>
               <text x="234" y="202">25%</text>
               <text x="234" y="232">0%</text>
             </g>
 
-            <path d="M84 234 H236 L244 248 H76 Z" fill="url(#bronzeGrad)" opacity="0.85" />
+            <path d="M84 234 H236 L244 248 H76 Z" fill="url(#inkBronzeGrad)" />
           </svg>
         </div>
 
@@ -748,7 +824,7 @@
           <div class="card-header">
             <span class="card-title">오늘의 자격루 기록</span>
             <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-size: 0.74rem; color: var(--text-muted);" id="todayDateLabel"></span>
+              <span style="font-size: 0.74rem; color: var(--ink-sub);" id="todayDateLabel"></span>
               <button class="mini-action-link" id="resetDayBtn">오늘 기록 초기화</button>
             </div>
           </div>
@@ -764,7 +840,7 @@
           </div>
           <div class="goal-wrap">
             <div class="goal-top">
-              <span>일일 목표 달성률 (<strong id="goalPercentText">0%</strong>)</span>
+              <span>일일 목표 달성률 (<strong id="goalPercentText" style="color: var(--seal-red);">0%</strong>)</span>
               <span>
                 목표:
                 <select class="goal-hours-select" id="goalHoursSelect">
@@ -785,7 +861,7 @@
         <div class="card">
           <div class="card-header">
             <span class="card-title">학습 과목 선택</span>
-            <span style="font-size: 0.74rem; color: var(--celadon-water);" id="activeSubjectBadge"></span>
+            <span style="font-size: 0.74rem; color: var(--seal-red); font-weight: 700;" id="activeSubjectBadge"></span>
           </div>
           <div class="subject-list" id="subjectList"></div>
           <form class="add-subject-form" id="addSubjectForm">
@@ -797,7 +873,7 @@
         <div class="card">
           <div class="card-header">
             <span class="card-title">자격루 백색소음 (집중 음향)</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted);">귀가 편안한 저역대 합성음</span>
+            <span style="font-size: 0.72rem; color: var(--ink-sub);">귀가 편안한 저역대 합성음</span>
           </div>
           <div class="sound-options" id="soundOptions">
             <div class="sound-chip active" data-sound="mute">
@@ -822,14 +898,14 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'jata_chronometer_v30';
-    const SUBJECT_COLORS = ['#48b8a0', '#c9a25d', '#6ea8fe', '#e07a9a', '#a78bfa', '#f59e0b'];
+    const STORAGE_KEY = 'jata_chronometer_hanji_v1';
+    const SUBJECT_COLORS = ['#c83e37', '#2d8a7b', '#8c6d46', '#3d5a80', '#6d597a', '#b56576'];
 
     const defaultSubjects = [
-      { id: 'sub-1', name: '국어 / 비문학', seconds: 0, color: '#48b8a0' },
-      { id: 'sub-2', name: '수학 / 문제풀이', seconds: 0, color: '#c9a25d' },
-      { id: 'sub-3', name: '영어 / 어휘', seconds: 0, color: '#6ea8fe' },
-      { id: 'sub-4', name: '탐구 / 전공심화', seconds: 0, color: '#a78bfa' }
+      { id: 'sub-1', name: '국어 / 비문학', seconds: 0, color: '#c83e37' },
+      { id: 'sub-2', name: '수학 / 문제풀이', seconds: 0, color: '#2d8a7b' },
+      { id: 'sub-3', name: '영어 / 어휘', seconds: 0, color: '#8c6d46' },
+      { id: 'sub-4', name: '탐구 / 전공심화', seconds: 0, color: '#3d5a80' }
     ];
 
     function getTodayKey() {
@@ -1082,7 +1158,7 @@
         const dropCycle = (perfNow % 1000) / 1000;
         const dropY = 50 + dropCycle * (surfaceY - 50);
         dom.waterDrop.setAttribute('cy', dropY.toFixed(1));
-        dom.waterDrop.setAttribute('opacity', dropCycle < 0.9 ? '0.85' : '0');
+        dom.waterDrop.setAttribute('opacity', dropCycle < 0.9 ? '0.9' : '0');
       } else {
         dom.waterDrop.setAttribute('opacity', '0');
       }
@@ -1104,7 +1180,7 @@
       dom.subjectList.innerHTML = state.subjects.map(sub => `
         <div class="subject-item ${sub.id === state.selectedSubjectId ? 'selected' : ''}" data-id="${sub.id}">
           <div class="subject-left">
-            <span class="subject-dot" style="background: ${sub.color}; box-shadow: 0 0 8px ${sub.color};"></span>
+            <span class="subject-dot" style="background: ${sub.color};"></span>
             <span class="subject-name">${sub.name}</span>
           </div>
           <div class="subject-right">
@@ -1342,6 +1418,7 @@
       }
     });
 
+    /* Subtle Ink-Wash & Red Petal Particles on Hanji Paper */
     function initAmbientCanvas() {
       const canvas = document.getElementById('ambientCanvas');
       const ctx = canvas.getContext('2d');
@@ -1353,12 +1430,14 @@
         h = canvas.height = window.innerHeight;
       });
 
-      const particles = Array.from({ length: 28 }, () => ({
+      const particles = Array.from({ length: 24 }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 1.6 + 0.6,
-        vy: -(Math.random() * 0.25 + 0.08),
-        alpha: Math.random() * 0.28 + 0.06
+        r: Math.random() * 1.8 + 0.8,
+        vy: -(Math.random() * 0.22 + 0.06),
+        vx: (Math.random() - 0.5) * 0.15,
+        alpha: Math.random() * 0.22 + 0.06,
+        isRed: idx % 5 === 0
       }));
 
       function draw() {
@@ -1366,13 +1445,16 @@
           ctx.clearRect(0, 0, w, h);
           for (const p of particles) {
             p.y += p.vy;
+            p.x += p.vx;
             if (p.y < -10) {
               p.y = h + 10;
               p.x = Math.random() * w;
             }
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(72, 184, 160, ${p.alpha})`;
+            ctx.fillStyle = p.isRed
+              ? `rgba(200, 62, 55, ${p.alpha})`
+              : `rgba(45, 138, 123, ${p.alpha * 0.85})`;
             ctx.fill();
           }
         }
